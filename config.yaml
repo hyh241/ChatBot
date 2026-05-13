@@ -1,0 +1,31 @@
+# DeepSeek API 配置
+api:
+  # DeepSeek API Token (请替换为你的真实 Token)
+  api_key: "sk-844e51c3c6674dc3a96eff421087fbbf"
+  # API 基础 URL (DeepSeek 兼容 OpenAI 格式)
+  base_url: "https://api.deepseek.com/v1"
+  # 模型名称
+  model: "deepseek-chat"
+
+# 模型参数
+model_params:
+  # 最大 token 数
+  max_tokens: 1024
+  # 温度参数，控制随机性 (0-2)
+  temperature: 0.7
+  # top_p 采样参数
+  top_p: 0.95
+
+# 会话配置
+session:
+  # 每个用户保留的最近消息数量
+  max_history: 10
+  # 欢迎消息
+  welcome_message: "欢迎使用智能对话机器人！\n请输入【用户名：对话内容】开始聊天。\n输入 'quit' 或 'exit' 退出程序。"
+
+
+# 系统提示词
+system_prompt: |
+  你是一个智能、友好且专业的AI助手。
+  你的目标是帮助用户解决问题、提供信息和进行有意义的对话。
+  请用简洁、清晰的方式回答，并在必要时提供示例。
