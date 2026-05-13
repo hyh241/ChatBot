@@ -11,14 +11,15 @@ from typing import Dict, Any
 class ConfigLoader:
     """配置加载器类"""
 
-    def __init__(self, config_path: str = "config.yaml"):
-        """
-        初始化配置加载器
+    def __init__(self, config_path: str = None):  # 默认值是 None
+        if config_path is None:  # 不传参数时为 True
+            # 自动计算绝对路径
+            current_dir = os.path.dirname(os.path.abspath(__file__))
+            project_root = os.path.dirname(current_dir)
+            self.config_path = os.path.join(project_root, "config.yaml")
+        else:
+            self.config_path = config_path
 
-        Args:
-            config_path: 配置文件路径
-        """
-        self.config_path = config_path
         self.config = {}
         self.load_config()
 
@@ -36,6 +37,7 @@ class ConfigLoader:
             print(f"✓ 配置文件加载成功: {self.config_path}")
         except yaml.YAMLError as e:
             raise Exception(f"配置文件解析失败: {e}")
+
 
     def get_api_key(self) -> str:
         """获取 API Key"""
