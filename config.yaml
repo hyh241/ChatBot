@@ -7,6 +7,17 @@ api:
   # 模型名称
   model: "deepseek-chat"
 
+# TTS 配置
+tts:
+  # 音色提示词
+  voice_prompt: "年轻活泼的女性声音，语速较快，带有明显的上扬语调，适合介绍时尚产品。"
+
+  voice_id: "qwen-tts-vd-custom_voice-voice-20260515005316626-0cf7"
+
+  TTS_model: "qwen3-tts-vd-2026-01-26"
+
+  voice_save_path: "F:/voice"
+
 # 模型参数
 model_params:
   # 最大 token 数

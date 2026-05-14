@@ -5,17 +5,19 @@
 
 import os
 import sys
+import dashscope
 
-try:
-    from .config_loader import ConfigLoader
-    from .session_manager import SessionManager
-    from .chat_engine import ChatEngine
-    from .utils import parse_user_input
-except ImportError:
-    from chatbot.config_loader import ConfigLoader
-    from chatbot.session_manager import SessionManager
-    from chatbot.chat_engine import ChatEngine
-    from chatbot.utils import parse_user_input
+# 添加项目根目录到 Python 路径
+current_dir = os.path.dirname(os.path.abspath(__file__))
+project_root = os.path.dirname(current_dir)
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
+
+from chatbot.config_loader import ConfigLoader
+from chatbot.session_manager import SessionManager
+from chatbot.chat_engine import ChatEngine
+from chatbot.utils import parse_user_input
+from chatbot.qwenTTS import qwenTTS
 
 
 def main():
@@ -24,13 +26,15 @@ def main():
     print("   欢迎使用智能聊天机器人")
     print("=" * 50)
 
+
+
     try:
         # 1. 加载配置 - 使用项目根目录的绝对路径
-        current_dir = os.path.dirname(os.path.abspath(__file__))
-        project_root = os.path.dirname(current_dir)
         config_path = os.path.join(project_root, "config.yaml")
 
         config = ConfigLoader(config_path=config_path)
+
+        voice_id = config.get_voice_id()
 
         # 2. 初始化会话管理器
         max_history = config.get_max_history()
@@ -70,7 +74,7 @@ def main():
 
                 # 调用聊天引擎获取回复
                 print("\n[思考中...]")
-                response = chat_engine.chat(username, message)
+                response = chat_engine.chat(username, message, voice_id)
 
                 if response:
                     from chatbot.utils import format_chat_message

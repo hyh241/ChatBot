@@ -4,8 +4,9 @@
 """
 
 import os
-import yaml
 from typing import Dict, Any
+
+import yaml
 
 
 class ConfigLoader:
@@ -81,3 +82,19 @@ class ConfigLoader:
     def get_all_config(self) -> Dict[str, Any]:
         """获取所有配置"""
         return self.config.copy()
+
+    def get_voice_prompt(self) -> str:
+        """获取音色提示词"""
+        return self.config.get('tts', {}).get('voice_prompt', '')
+
+    def get_voice_id(self) -> str:
+        """获取音色id"""
+        return self.config.get('tts', {}).get('voice_id', '')
+
+    def get_tts_model(self) -> str:
+        """获取音色id"""
+        return self.config.get('tts', {}).get('t', 'TTS_model')
+
+    def get_voice_save_path(self) -> str:
+        """获取音色保存目录"""
+        return self.config.get('tts', {}).get('voice_save_path', '')

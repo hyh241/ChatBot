@@ -2,9 +2,11 @@
 聊天引擎模块
 负责与 DeepSeek API 交互，处理对话逻辑
 """
-
+import dashscope
 from openai import OpenAI
 from typing import List, Optional
+
+from .qwenTTS import qwenTTS
 from .config_loader import ConfigLoader
 from .session_manager import SessionManager
 
@@ -36,7 +38,7 @@ class ChatEngine:
         self.top_p = config.get_top_p()
         self.system_prompt = config.get_system_prompt()
 
-    def chat(self, username: str, user_message: str) -> Optional[str]:
+    def chat(self, username: str, user_message: str, voic_id: str) -> Optional[str]:
         """
         处理用户对话请求
 
@@ -68,6 +70,17 @@ class ChatEngine:
 
             # 5. 将 AI 回复添加到会话历史
             self.session_manager.add_assistant_message(username, assistant_reply)
+
+            # 6.生成语音文件
+            response = dashscope.MultiModalConversation.call(
+                model=self.config.get_tts_model(),
+                # 新加坡和北京地域的API Key不同。获取API Key：https://help.aliyun.com/zh/model-studio/get-api-key
+                # 若没有配置环境变量，请用百炼API Key将下行替换为：api_key = "sk-xxx"
+                api_key="sk-2808ab30f57c4c1eb09fe83df7a3d0cd",
+                text=assistant_reply,
+                voice=self.config.get_voice_id(),
+                stream=False
+            )
 
             return assistant_reply
 

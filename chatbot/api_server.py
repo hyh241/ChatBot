@@ -76,7 +76,7 @@ def chat():
             }), 400
 
         # 调用聊天引擎获取回复
-        response = chat_engine.chat(username, message)
+        response = chat_engine.chat(username, message,config.get_voice_id())
 
         if response:
             return jsonify({
